@@ -2,34 +2,9 @@
 import '@fontsource-variable/inter/index.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import './site.css';
+import BusinessCard from '../BusinessCard.astro';
 
 const github = 'https://github.com/johanmanoj-dev';
-const work = [
-  {
-    name: 'Zeon', type: 'Warehouse ERP', stack: 'Xeops', icon: 'zeon',
-    note: 'Somewhere, someone goes to work and uses something I helped build. My team at Xeops and I built Zeon for a paying client who’s been running it in their warehouse for over six months.'
-  },
-  {
-    name: 'AnalytX', type: 'Windows process monitor', stack: 'C++ / Python', icon: 'pulse', repo: 'AnalytX',
-    note: 'What does an app actually do when you open it? AnalytX shows the files it touches, the connections it makes and the processes it starts. A C++ event collector sends the data to a Python desktop app.'
-  },
-  {
-    name: 'at-sim', type: 'Attendance simulator', stack: 'Rust / Svelte', icon: 'calendar', repo: 'at-sim',
-    note: 'I wanted to know what missing a class would do to my attendance. Pick classes on the calendar and you can see how the numbers change for each subject. The actual records stay untouched.'
-  },
-  {
-    name: 'Scopus', type: 'Academic workspace', stack: 'Flutter / Firebase', icon: 'books', repo: 'Scopus',
-    note: 'I built a place to keep assignments, deadlines and study files together across Android and Windows. You can tick off an assignment offline and the app syncs it when you reconnect.'
-  }
-];
-const lab = [
-  ['OCIAdmin','Monitoring cloud servers and containers','OCIAdmin'],
-  ['VeriTrace','Tracing claims in media back to their sources','VeriTrace'],
-  ['Calliope','A tool for building and publishing portfolios','Calliope'],
-  ['Crack The Lock','Competition platform for SJCET Asthra 2026','crack-the-code'],
-  ['Discord bots','Server stats and a dice game with live rankings','stat_bot']
-];
-const views = ['Work','Lab','Now'];
 ---
 <!doctype html>
 <html lang="en" data-type="software">
@@ -39,148 +14,53 @@ const views = ['Work','Lab','Now'];
   <title>Johan P Manoj — Software developer</title>
   <meta name="description" content="Software by Johan P Manoj, a computer science student in Kerala building Xeops, desktop tools and experiments in Rust."/>
   <meta property="og:title" content="Johan P Manoj — Software developer"/>
-  <meta property="og:description" content="Selected work, experiments and what I’m up to in Kerala."/>
+  <meta property="og:description" content="Johan P Manoj — building software and Xeops from Kerala."/>
   <meta property="og:type" content="website"/>
   <meta name="page-type" content="software"/><meta name="site-kind" content="software"/>
   <link rel="icon" href="/favicon.svg" />
-  <script is:inline>
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light' } catch {}
-  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-      <symbol id="zeon" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M8 5h21L17 17h-7l7-7H3zm16 22H3l12-12h7l-7 7h14z"/></symbol>
-      <symbol id="pulse" viewBox="0 0 32 32"><path stroke-width="3" d="M3 17h5l4-11 6 21 4-15 3 5h4"/></symbol>
-      <symbol id="calendar" viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="21" rx="3"/><path d="M10 4v6m12-6v6M5 13h22m-16 7 3 3 6-6"/></symbol>
-      <symbol id="books" viewBox="0 0 32 32"><path d="m4 11 12-6 12 6-12 6zM4 16l12 6 12-6M4 21l12 6 12-6"/></symbol>
     </defs>
   </svg>
   <div class="wrap">
     <header>
-      <a href="#work" class="brand" aria-label="Johan P Manoj, home">
+      <a href="#main" class="brand" aria-label="Johan P Manoj, home">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2h2v2H4zm14 0h2v2h-2zM6 4h2v2H6zm10 0h2v2h-2zM4 8h4V6h8v2h4v2h2v2h2v8h-2v-6h-2v6h-4v-2H8v2H4v-6H2v6H0v-8h2v-2h2zm2 3v3h3v-3zm9 0v3h3v-3zM6 20h4v2H6zm8 0h4v2h-4z" fill-rule="evenodd"/></svg>
         <span>Johan<span class="surname"> P Manoj</span></span>
       </a>
-      <nav aria-label="Portfolio">
-        {views.map(view=><a href={'#'+view.toLowerCase()}>{view}</a>)}
-      </nav>
-      <button id="theme" aria-label="Switch to dark mode" title="Switch theme">
-        <svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a9 9 0 1 0 10.6 10.6Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-      </button>
     </header>
     <main id="main" tabindex="-1">
       <div class="intro" data-enter>
         <div class="copy">
-          <h1>Hey, I’m Johan<span>.</span></h1>
+          <div class="greeting"><h1>Hey, I’m Johan<span>.</span></h1><BusinessCard github={github} /></div>
           <p>I build software, run servers and occasionally turn side projects into businesses.</p>
           <div class="location">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
             Kerala, India <span aria-hidden="true">/</span> <time id="clock">IST</time>
           </div>
         </div>
-        <button class="computer" aria-label="Change the computer’s expression" title="Click me">
+        <div class="computer" role="img" aria-label="Demo activity. Working in VS Code on the portfolio. Placeholder data.">
           <img src="/computer.svg" alt="" width="320" height="248" />
-          <svg class="expression" viewBox="0 0 160 124" shape-rendering="crispEdges" aria-hidden="true">
-            <path fill="#282a28" d="M52 27h30v25H52z"/>
-            <path class="pixels" fill="#ff6928"/>
-          </svg>
-        </button>
-      </div>
-      <div id="panels" aria-live="polite">
-        <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
-          {work.map(item=>
-            <details name="projects">
-              <summary>
-                <span class={'mark '+item.icon}><svg><use href={'#'+item.icon}/></svg></span>
-                <strong>{item.name}</strong>
-                <span class="type">{item.type}</span>
-                <span class="stack">{item.stack}</span>
-                <svg class="toggle" viewBox="0 0 24 24"><path d="M4 12h16m-8-8v16"/></svg>
-              </summary>
-              <div class="note">
-                <p>{item.note}</p>
-                {item.repo && <a href={github+'/'+item.repo} target="_blank" rel="noopener">View on GitHub <svg><use href="#arrow"/></svg></a>}
-              </div>
-            </details>
-          )}
-        </section>
-        <section id="lab" aria-labelledby="lab-title">
-          <h2 id="lab-title">The lab</h2>
-          {lab.map(([name,description,repo])=>
-            <div class="experiment">
-              <strong>{name}</strong><span>{description}</span>
-              <div><a href={github+'/'+repo} target="_blank" rel="noopener" aria-label={'Open '+name+' repository'}>{repo==='stat_bot'?'Stats':'GitHub'} <svg><use href="#arrow"/></svg></a>
-              {repo==='stat_bot' && <a href={github+'/mini_game_bot'} target="_blank" rel="noopener">Dice <svg><use href="#arrow"/></svg></a>}</div>
-            </div>
-          )}
-        </section>
-        <section id="now" aria-labelledby="now-title">
-          <h2 id="now-title">What I’m up to</h2>
-          <div class="update"><strong>Building Xeops</strong><p>I work on software with my team at Xeops. We built Zeon, an ERP app that a client uses to run their warehouse.</p></div>
-          <div class="update"><strong>Learning Rust</strong><p>I’m using Rust for the backend of <a href={github+'/at-sim'}>at-sim</a>. Turns out college attendance doubles as a pretty good programming project.</p></div>
-          <div class="update"><strong>Studying</strong><p>I’m a computer science student at SJCET Palai, Kerala.</p></div>
-        </section>
+          <span class="activity-screen" aria-hidden="true">
+            <span class="activity-mode"><i></i> DEMO</span>
+            <span class="activity-app">VS Code</span>
+            <span class="activity-project">portfolio</span>
+          </span>
+        </div>
       </div>
     </main>
-    <footer>
-      <a href={github} target="_blank" rel="noopener">GitHub <svg><use href="#arrow"/></svg></a>
-      <a href="#lab" class="more">Explore the lab <svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-    </footer>
   </div>
   <script>
-    const theme = document.querySelector<HTMLButtonElement>('#theme')!;
-    const root = document.documentElement;
-    function themeLabel(){
-      theme.ariaLabel = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
-    }
-    themeLabel();
-    theme.onclick=()=>{
-      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      themeLabel();
-      try { localStorage.setItem('theme',root.dataset.theme) } catch {}
-    };
+    import '../background';
     const clock = document.querySelector('time')!;
     const format = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata', hour:'numeric',minute:'2-digit',hour12:true});
     function tick(){clock.textContent=format.format(new Date())+' IST'}
     tick(); setInterval(tick,10000);
 
-    const sections = document.querySelectorAll<HTMLElement>('#panels section');
-    const more = document.querySelector<HTMLAnchorElement>('.more')!;
-    function display(){
-      const panel = ['#now','#lab'].includes(location.hash) ? location.hash : '#work';
-      sections.forEach(section=>section.hidden = '#'+section.id !== panel);
-      document.querySelectorAll<HTMLAnchorElement>('nav a').forEach(a=>{
-        if(a.hash===panel) a.setAttribute('aria-current','page');
-        else a.removeAttribute('aria-current');
-      });
-      more.href = panel === '#work' ? '#lab' : '#work';
-      more.firstChild!.textContent = panel==='#work'?'Explore the lab ':'Selected work ';
-    }
-    document.querySelectorAll<HTMLAnchorElement>('header a, footer .more').forEach(link=>{
-      link.onclick=(e)=>{
-        if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        e.preventDefault();
-        if(location.hash!==link.hash) history.pushState(null,'',link.hash);
-        display();
-        if(link.classList.contains('more')) document.querySelector('main')?.focus({preventScroll:true});
-        window.scrollTo(0,0);
-      }
-    });
-    display();
-    addEventListener('hashchange',display);
-    const face = document.querySelector<SVGElement>('.expression')!;
-    const expressions = ['','M57 32h5v5h-5zm15 0h5v5h-5zM57 44h20v3H57z','M55 33h4v-3h5v3h3v-3h5v3h4v7h-3v3h-3v3h-3v3h-3v-3h-3v-3h-3v-3h-3z','M55 30h4v3h4v3h-4v3h-4v-3h3v-3h-3zm17 0h4v9h-4zM57 43h4v3h12v-3h4v4h-3v2H60v-2h-3z'];
-    let state=0;
-    document.querySelector<HTMLButtonElement>('.computer')!.onclick=()=>{
-      state=(state+1)%expressions.length;
-      face.style.display=state?'block':'none';
-      face.querySelector('.pixels')!.setAttribute('d',expressions[state]);
-    };
   </script>
 </body>
 </html>

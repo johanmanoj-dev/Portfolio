@@ -21,19 +21,22 @@
 <path fill="#b7ad9b" d="M99 13h2v72h-2v2H35v-2h63V15h1z"/>
 <path fill="#6e685d" d="M35 88h64v3H35z"/><path fill="#aaa092" d="M36 88h59v1H36z"/>
 <!-- bezel -->
+<g transform="translate(-3.35 -5.25) scale(1.05 1.35)">
 <path fill="#f8f0da" d="M39 15h54v2h2v2h1v38h-1v3h-2v2H40v-2h-2v-2h-1V18h2z"/>
 <path fill="#8f8678" d="M40 15h52v1h2v2h1v39h-2v2H40v-1h-2V17h2z"/>
 <path fill="#635e54" d="M40 17h51v2H44v2h-2v33h-2z"/>
 <path fill="#151616" d="M45 18h43v1h3v2h1v3h1v28h-1v3h-2v2H44v-1h-2v-2h-1V22h1v-2h3z"/>
 <path fill="#2e302e" d="M46 20h41v1h3v4h1v26h-1v3h-3v1H46v-1h-2v-3h-1V25h1v-3h2z"/>
 <path fill="#4c4e48" d="M46 22h8v1h-6v1h-2v5h-1v-5h1z"/>
-<g fill="#ff6928" id="face"><path d="M57 30h4v9h-4zm16 0h4v9h-4zm-18 12h3v2h3v2h12v-2h3v-2h3v3h-2v2h-3v2H60v-2h-3v-2h-2z"/></g>
 <path fill="url(#scan)" d="M44 22h46v32H44z"/>
 <!-- disk drive and details -->
+</g>
+<g transform="translate(0 30) scale(1 .7)">
 <path fill="#fff6de" d="M64 70h31v5H64z"/><path fill="#726d62" d="M63 69h32v5H63z"/><path fill="#241f1e" d="M64 70h30v3H64z"/>
 <path fill="#797062" d="M90 76h5v2h-5zM39 69h10v10H39z"/><path fill="#fff8e6" d="M39 69h9v9h-9z"/><path fill="#ff571a" d="M41 71h5v5h-5z"/>
 <path fill="#696155" d="M86 77h2v1h-2zM57 81h19v1H57z"/>
 <!-- keyboard -->
+</g>
 <path fill="#252320" d="M24 96h64v2h2v2h2v3h2v3h2v3h2v5H13v-6h2v-2h2v-3h2v-2h2v-2h3z"/>
 <path fill="#aba392" d="M15 108h81v4H15z"/><path fill="#eee5cf" d="M25 98h62v2h2v2h1v2h2v2h2v2h1v1H16v-2h2v-2h2v-2h2v-2h3z"/>
 <path fill="url(#keys)" d="M26 99h60v3h2v3h2v3H21v-3h2v-3h3z"/><path fill="#e8dfcb" d="M37 105h25v2H37z"/><path fill="#ff641f" d="M81 99h4v2h-4z"/>

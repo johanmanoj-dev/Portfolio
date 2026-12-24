@@ -1,0 +1,156 @@
+---
+import CardFace from './CardFace.astro';
+const { github } = Astro.props;
+---
+<button class="dock" aria-label="View Johan’s business card" aria-haspopup="dialog" aria-controls="johan-card" aria-expanded="false" title="View business card">
+  <span class="mini" aria-hidden="true"><span class="print"><CardFace github={github} preview /></span></span>
+</button>
+<dialog id="johan-card" aria-label="Johan P Manoj’s business card">
+  <div class="stage">
+    <button class="dismiss" aria-label="Close business card" autofocus>
+      <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg>
+    </button>
+    <div class="flight">
+      <CardFace github={github} />
+    </div>
+    <div class="hint" role="status"></div>
+  </div>
+</dialog>
+<style>
+.dock{width:clamp(45px,4.7vw,62px);min-height:46px;flex:none;justify-content:center;position:relative}
+.mini{
+  width:100%;aspect-ratio:1.68;position:relative;transform:rotate(12deg);
+  border-radius:2.1% / 3.53%;box-shadow:0 1px 0 #777b81,0 5px 10px #0003;
+  overflow:hidden;transition:transform .36s ease-out;pointer-events:none;
+}
+.print{
+  position:absolute;inset:0 auto auto 0;container-type:inline-size;width:620px;
+  transform-origin:top left;transform:scale(var(--mini-scale,.09));
+  font-family:'Inter Variable',sans-serif;text-align:left;line-height:1.55;letter-spacing:-.025em;
+}
+@media(max-width:540px){.dock{width:44px}.mini{aspect-ratio:1.43}}
+.mini::after{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:
+    radial-gradient(ellipse 42% 75% at var(--light-x) var(--light-y),#fff9df2b,transparent 100%),
+    linear-gradient(116deg,transparent calc(var(--shine) - 26%),#ddecff10 calc(var(--shine) - 11%),#fffff82b var(--shine),#fff2d90c calc(var(--shine) + 7%),transparent calc(var(--shine) + 22%));
+  mix-blend-mode:screen;opacity:0;transition:opacity .3s;
+}
+.mini.lit::after{opacity:1}
+.lit{transition:transform .13s ease-out}
+.mini.lit{transform:perspective(190px) translateY(-3px) rotateX(var(--pitch)) rotateY(var(--yaw)) rotate(6deg) scale(1.12)}
+.dock[aria-expanded=true] .mini{opacity:0}
+dialog{padding:0;border:0;background:none;overflow:visible;color:white;max-width:none;max-height:none;width:min(92vw,620px,117dvh);container-type:inline-size}
+dialog::backdrop{background:rgb(12 12 11 / .64);backdrop-filter:blur(7px);transition:opacity .42s}
+dialog.departing::backdrop{opacity:0}
+.stage{position:relative}
+.dismiss{width:44px;height:44px;justify-content:center;position:absolute;bottom:calc(100% + 8px);right:0;border-radius:50%;background:#161615;color:#fff;font-size:21px;border:1px solid #ffffff50}
+.dismiss:hover{transform:rotate(90deg)}
+.departing .dismiss,.departing .hint{visibility:hidden}
+.dismiss:focus-visible{outline-offset:1px}
+.hint{position:absolute;top:calc(100% + 15px);width:100%;text-align:center;font:14px var(--mono)}
+@media(max-height:360px){.dismiss{bottom:auto;top:0;left:calc(100% + 4px)}}
+</style>
+<script>
+  const card = document.querySelector<HTMLDialogElement>('#johan-card')!;
+  const dock = document.querySelector<HTMLButtonElement>('.dock')!;
+  const sheet = card.querySelector<HTMLElement>('.flight')!;
+  const hint = card.querySelector<HTMLElement>('.hint')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Render at full size so browser minimum font sizes don't distort the miniature.
+  const miniature = dock.querySelector<HTMLElement>('.mini')!;
+  const print = miniature.querySelector<HTMLElement>('.print')!;
+  new ResizeObserver(([entry]) => {
+    print.style.setProperty('--mini-scale',String(entry.contentRect.width / print.offsetWidth));
+  }).observe(miniature);
+  let timer: number | undefined;
+  let flight: Animation | undefined;
+
+  // Keep pointer coordinates relative to a flat surface while the face tilts.
+  function reflect(area: HTMLElement, face: HTMLElement, amount: number) {
+    const reset = () => face.classList.remove('lit');
+    area.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reduce.matches ||
+          (area === sheet && flight?.playState === 'running')) return;
+      const bounds = area.getBoundingClientRect();
+      const clamp = (n: number) => Math.max(0, Math.min(1, n));
+      const x = clamp((event.clientX - bounds.left) / bounds.width);
+      const y = clamp((event.clientY - bounds.top) / bounds.height);
+      face.style.setProperty('--pitch', (0.5-y)*amount*1.5+'deg');
+      face.style.setProperty('--yaw', (x-0.5)*amount*2+'deg');
+      face.style.setProperty('--light-x', x*100+'%');
+      face.style.setProperty('--light-y', y*100+'%');
+      face.style.setProperty('--shine', (x*77+y*23)+'%');
+      face.classList.add('lit');
+    });
+    area.addEventListener('pointerleave', reset);
+    area.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    reduce.addEventListener('change', reset);
+    return reset;
+  }
+  const resetMini = reflect(dock, miniature, 17);
+  const resetFace = reflect(sheet, sheet.querySelector<HTMLElement>('.metal')!, 5);
+
+  function dockPosition(angle: number) {
+    const point = dock.getBoundingClientRect();
+    const center = card.getBoundingClientRect();
+    const dx = point.x + point.width/2 - center.x - center.width/2;
+    const dy = point.y + point.height/2 - center.y - center.height/2;
+    return 'translate('+dx+'px,'+dy+'px) scale('+point.width/center.width+') rotate('+angle+'deg)';
+  }
+  function openCard(intro = false) {
+    resetMini();
+    card.classList.remove('departing');
+    hint.textContent = '';
+    card.showModal();
+    dock.setAttribute('aria-expanded','true');
+    if (reduce.matches) return;
+    flight = sheet.animate([
+      {transform: intro ? 'perspective(1100px) scale(.25) rotate(-42deg) rotateY(-255deg)' : dockPosition(-348), opacity:0},
+      {opacity:1,offset:.24},
+      {transform:intro ? 'perspective(1100px) scale(1) rotate(0deg) rotateY(0deg)' : 'translate(0px,0px) scale(1) rotate(0deg)',opacity:1}
+    ], {duration:intro?780:620,easing:'cubic-bezier(.22,.72,.21,1)'});
+    if(intro) timer = window.setTimeout(closeCard,2600);
+  }
+  function closeCard(){
+    if(!card.open || card.classList.contains('departing')) return;
+    clearTimeout(timer);
+    resetFace();
+    card.classList.add('departing');
+    const current = getComputedStyle(sheet).transform;
+    flight?.cancel();
+    function finish(){
+      card.close();
+      dock.setAttribute('aria-expanded','false');
+    }
+    if(reduce.matches) return finish();
+    flight = sheet.animate([
+      {transform:current === 'none' ? 'translate(0px,0px) scale(1) rotate(0deg)' : current},
+      {transform:dockPosition(372)}
+    ], {duration:660,easing:'cubic-bezier(.54,0,.18,1)'});
+    flight.onfinish = finish;
+  }
+  dock.onclick = () => openCard();
+  card.oncancel = (event) => {event.preventDefault();closeCard()};
+  card.onclick = (event) => {if(event.target === card) closeCard()};
+  card.querySelector<HTMLButtonElement>('.dismiss')!.onclick = closeCard;
+  card.onpointerdown = card.onkeydown = () => clearTimeout(timer);
+  card.querySelectorAll<HTMLButtonElement>('[data-pending]').forEach(button=>{
+    button.onclick=()=>{hint.textContent = button.dataset.pending+' link coming soon'};
+  });
+  // Keep the card docked on reloads, return visits and direct section links.
+  const introKey = 'portfolio:card-intro-seen';
+  let firstVisit = false;
+  try {
+    if (localStorage.getItem(introKey) === null) {
+      localStorage.setItem(introKey, '1');
+      firstVisit = true;
+    }
+  } catch {
+    // If storage is blocked, leave the card available by click only.
+  }
+  if (firstVisit && !reduce.matches && !location.hash && window.scrollY === 0) {
+    openCard(true);
+  }
+</script>

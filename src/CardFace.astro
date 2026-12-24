@@ -1,0 +1,71 @@
+---
+const { github, preview = false } = Astro.props;
+const socials = [
+  { label: 'GitHub', url: github as string },
+  { label: 'LinkedIn', url: '' },
+  { label: 'Instagram', url: '' },
+  { label: 'Email', url: '' },
+];
+---
+<span class="metal">
+  <span class="engraving" aria-hidden="true"></span>
+  <span class="issuer" role="img" aria-label="XEOPS"></span>
+  <span class="place">KERALA, IN</span>
+  <span class="identity">
+    <span class="holder">Johan P Manoj</span>
+    <span class="role">Founder and CEO of XEOPS</span>
+    <span class="school">Computer Science / SJCET Palai</span>
+  </span>
+  <span class="socials">
+    {socials.map(({label,url})=>preview ?
+      <span class="network">{label}{url ? <svg><use href="#arrow"/></svg> : <span>···</span>}</span> : url ?
+      <a class="network" href={url} target="_blank" rel="noopener">{label}<svg><use href="#arrow"/></svg></a> :
+      <button class="network" data-pending={label} title={label+' link coming soon'}>{label}<span>···</span></button>
+    )}
+  </span>
+</span>
+<style>
+.metal{
+  display:block;transition:transform .36s ease-out;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='400'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .32' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E") center / cover padding-box,
+    linear-gradient(113deg,#c4c8ca,#b0b4b8 30%,#dde0e2 79%,#bec2c5) padding-box,
+    linear-gradient(132deg,#73767a,#fff 16%,#999ca0 32%,#fafafa 44%,#686c70 67%,#fff 84%,#888b90) border-box;
+  border:2px solid transparent;color:#000;
+}
+.metal.lit{
+  transform:perspective(1050px) rotateX(var(--pitch)) rotateY(var(--yaw));
+  transition:transform .28s cubic-bezier(.22,.68,.32,1);
+}
+.metal{position:relative;isolation:isolate;width:100%;aspect-ratio:1.68;overflow:hidden;border-radius:2.1cqw;box-shadow:inset 0 1px 2px #fff9,inset 0 -1px 2px #383b3e55,0 1px 0 #fafafa,0 3px 0 #818589,0 4px 0 #b7bbbe,0 6px 0 #52565a,0 18px 48px #0006,0 40px 100px #0004}
+/* Luminance keeps the white artwork and drops the black canvas in both files. */
+.engraving::before,.issuer{
+  position:absolute;pointer-events:none;
+  mask-mode:luminance;mask-size:contain;mask-repeat:no-repeat;mask-position:center;
+}
+.engraving{
+  position:absolute;right:1.5%;top:47%;transform:translateY(-50%);width:48%;aspect-ratio:918/612;
+  z-index:-2;pointer-events:none;
+  filter:drop-shadow(0 1px .45px #fffD) drop-shadow(0 -1px .55px #34383b99);
+}
+.engraving::before{
+  content:'';inset:0;mask-image:url('/logo.svg');
+  background:linear-gradient(115deg,#64686c,#969b9f 65%,#74787c);
+}
+.issuer{
+  left:3.2%;top:12%;transform:translateY(-50%);width:29%;aspect-ratio:1224/459;
+  mask-image:url('/xeops.svg');
+  background:currentColor;
+}
+.place{position:absolute;right:6.5%;top:12%;transform:translateY(-50%);font:2.15cqw var(--mono);letter-spacing:.18em}
+.identity{position:absolute;left:6.5%;top:31%}
+.identity > span{display:block}
+.holder{font:400 8.5cqw/1.13 Georgia,'Times New Roman',serif;letter-spacing:-.046em;text-shadow:0 1px 0 #fff9}
+.role{margin-top:1.85cqw;font-size:3.05cqw;font-weight:600;letter-spacing:-.01em;color:#644600}
+.school{font-size:2.55cqw;line-height:1.8;letter-spacing:0}
+.socials{border-top:1px solid #0004;position:absolute;left:6.5%;right:6.5%;bottom:0;height:20%;display:flex;align-items:center;justify-content:space-between}
+.socials .network{display:flex;align-items:center;font:450 2.5cqw 'Inter Variable',sans-serif;gap:.45em;color:inherit;min-height:44px;letter-spacing:-.01em}
+.socials :is(button,a):hover{text-decoration:underline;text-underline-offset:.2em}
+.socials :focus-visible{outline-offset:-2px}
+@media(max-width:540px){.metal{aspect-ratio:1.43}.role{font-size:3.45cqw}.school{font-size:3.05cqw}.socials .network{font-size:3.45cqw;min-width:44px;justify-content:center}.socials .network span{display:none}.socials{height:22%}.place{font-size:2.7cqw}.issuer{width:34%;left:2.5%}}
+</style>
