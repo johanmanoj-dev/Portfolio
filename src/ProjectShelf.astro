@@ -37,71 +37,206 @@ const projects = [
     repos: ['stat_bot', 'mini_game_bot']
   }
 ];
+const symbols = [
+  'M2 12h5l3-8 4 16 3-8h5',
+  'M4 6h16v15H4zM8 3v6m8-6v6M4 11h16m-11 5 2 2 4-4',
+  'M2 8l10-5 10 5-10 5zM6 10v7q6 5 12 0v-7m4-2v8',
+  'M6 18a4 4 0 0 1-1-8 7 7 0 0 1 14 1 3.5 3.5 0 0 1-1 7z',
+  'M16 16l6 6M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M6 10l3 3 5-6',
+  'M12 2l10 6-10 6L2 8zM2 12l10 6 10-6M2 16l10 6 10-6',
+  'M4 4h16v16H4zM8 8h.1M16 16h.1M12 12h.1M8 16h.1M16 8h.1'
+];
 ---
 <section class="archive" aria-labelledby="projects-heading">
   <h2 id="projects-heading">Personal projects</h2>
   <div class="shelf">
-    <div class="files">
-      {projects.map(({name,color,height}, i) => (
-        <button class="binder" style={{'--cover':color, height:height+'%'}}
-          popovertarget={'file-'+i} aria-label={'Open '+name}>
-          <span class="label"><span class="number">0{i+1}</span><span class="title">{name}</span></span>
-          <span class="ring" aria-hidden="true"></span>
+    {projects.map(({name,color,height,text,repos}, i) => (
+      <div class="slot" style={{'--cover':color,height:height+'%'}}>
+        <button class="select" aria-label={'Open '+name} aria-haspopup="dialog">
+          <span class="spine">
+            <small>0{i+1}</small>
+            <strong>{name}</strong>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={symbols[i]}/></svg>
+          </span>
         </button>
-      ))}
-    </div>
-    <div class="plank" aria-hidden="true"></div>
+        <dialog aria-labelledby={'title-'+i}>
+          <div class="volume">
+            <div class="edge" aria-hidden="true"></div>
+            <div class="page">
+              <div class="top">
+                <span>PROJECT / 0{i+1}</span>
+                <button type="button" class="close" aria-label="Close project" autofocus>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+                </button>
+              </div>
+              <h3 id={'title-'+i}>{name}</h3>
+              <p>{text}</p>
+              <div class="repos">
+                {repos.map(repo=><a href={github+'/'+repo} target="_blank" rel="noopener noreferrer">
+                  {repos.length===1?'View on GitHub':repo==='stat_bot'?'Stats bot':'Dice bot'}
+                  <svg aria-hidden="true"><use href="#arrow"/></svg>
+                </a>)}
+              </div>
+            </div>
+            <div class="lid" aria-hidden="true">
+              <div class="front"><small>VOL. 0{i+1}</small>{name}<svg viewBox="0 0 24 24"><path d={symbols[i]}/></svg></div>
+              <div class="inside"><svg viewBox="0 0 24 24"><path d={symbols[i]}/></svg><em>{name}</em></div>
+            </div>
+          </div>
+        </dialog>
+      </div>
+    ))}
   </div>
-  {projects.map(({name,text,color,repos},i)=>(
-    <div class="file" popover="auto" id={'file-'+i} role="dialog" aria-labelledby={'title-'+i} style={{'--cover':color}}>
-      <div class="top">
-        <span>PROJECT / 0{i+1}</span>
-        <button aria-label="Close project" popovertarget={'file-'+i} popovertargetaction="hide">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
-        </button>
-      </div>
-      <h3 id={'title-'+i}>{name}</h3>
-      <p>{text}</p>
-      <div class="repos">
-        {repos.map(repo=><a href={github+'/'+repo} target="_blank" rel="noopener noreferrer">
-          {repos.length===1?'View on GitHub':repo==='stat_bot'?'Stats bot':'Dice bot'}
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>)}
-      </div>
-    </div>
-  ))}
 </section>
 <style>
-  .archive{width:min(100%,736px);margin:0 auto;padding:10px 0 90px;text-align:center}
-  h2{margin:0 0 36px;font:clamp(16px,1.55vw,21px)/1.5 var(--mono);color:var(--soft);letter-spacing:-.04em}
-  .shelf{isolation:isolate}
-  .files{display:flex;align-items:end;justify-content:center;gap:clamp(1px,.35vw,5px);height:clamp(216px,27vw,294px);position:relative}
-  .binder{
-    width:min(12%,78px);position:relative;flex-direction:column;justify-content:space-between;
-    border-radius:5px 5px 2px 2px;padding:clamp(9px,1.2vw,17px) 0;
-    background:
-      linear-gradient(90deg,#0004,transparent 4%,#fff3 7%,transparent 15% 80%,#0002 92%,#fff2 96%,#0004),
-      repeating-linear-gradient(0deg,#ffffff08 0 1px,#00000006 1px 2px),var(--cover);
-    box-shadow:inset 0 1px 1px #fff8,inset 0 -4px 3px #0003,0 0 0 1px #0003,2px 2px 4px #0003;
-    transition:transform .32s cubic-bezier(.2,.75,.3,1),box-shadow .3s;
-  }
-  .binder:is(:hover,:focus-visible,:active){transform:translateY(-12px);box-shadow:0 12px 12px -5px #0005,inset 0 1px 1px #fff7}
-  .binder:active{transform:translateY(-6px)}
-  .label{display:flex;flex-direction:column;align-items:center;width:74%;height:76%;padding:8px 0;background:linear-gradient(90deg,#e7e1d4,#fffdf3 20%,#f2eee3);color:#262623;border-radius:2px;box-shadow:0 1px 1px #fff6,0 -1px 2px #0005}
-  .number{font:clamp(10px,1vw,13px) var(--mono);color:#59584f;border-bottom:1px solid #3335;width:78%;padding-bottom:6px}
-  .title{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;font:600 clamp(14px,1.75vw,22px)/1 'Inter Variable',sans-serif;letter-spacing:-.035em;white-space:nowrap}
-  .ring{width:37%;aspect-ratio:1;border-radius:50%;padding:5%;background:linear-gradient(150deg,#fafafa,#a8a6a0 45%,#fff 72%,#85817a);box-shadow:0 1px 2px #0009}
-  .ring:after{content:'';display:block;background:#252523;height:100%;box-shadow:inset 1px 3px 4px #000;border-radius:50%}
-  .plank{height:14px;position:relative;border-radius:2px;background:linear-gradient(#f7f4eb,#bcb8ae 20%,#aca79e 86%,#78746f);box-shadow:0 13px 18px -5px #27231e57,0 4px 5px #0002}
-  .plank:before{content:'';position:absolute;inset:-14px 0 100%;background:linear-gradient(#aaa59c,#e1ded5);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);z-index:-1}
-  .file{width:min(90vw,445px);max-height:85dvh;margin:auto;text-align:left;color:var(--ink);background:#faf8ef;border:0;border-top:9px solid var(--cover);border-radius:6px;box-shadow:0 20px 70px #0003;padding:12px 26px 20px}
-  .file::backdrop{background:#16191d59;backdrop-filter:blur(4px)}
+  .archive{width:min(100%,680px);margin:auto;padding:10px 0 100px;text-align:center}
+  h2{margin:0 0 40px;font:clamp(16px,1.55vw,21px)/1.5 var(--mono);color:var(--soft);letter-spacing:-.04em}
+  .shelf{position:relative;display:flex;align-items:end;justify-content:center;height:clamp(208px,28vw,284px);gap:2px;isolation:isolate}
+  .shelf:before,.shelf:after{content:'';position:absolute;left:0;width:100%;z-index:-1}
+  .shelf:before{bottom:-4px;height:22px;background:linear-gradient(#9e7859,#dbba95);clip-path:polygon(5% 0,95% 0,100% 100%,0 100%)}
+  .shelf:after{top:calc(100% + 3px);height:14px;border-radius:2px;background:linear-gradient(#fff7,transparent 20%,#46230433 90%,#47220877),repeating-linear-gradient(1deg,#63390e0d 0 1px,transparent 2px 4px),#bf9876;box-shadow:0 3px 4px #36271926,0 18px 24px -6px #27190e55}
+  .slot{width:11%;max-width:68px;--foil:#ffe2a8;--cloth:linear-gradient(90deg,#0004,transparent 10%,#fff1 18%,transparent 75%,#0004),repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#0001 0 1px,transparent 1px 3px),var(--cover)}
+  .slot:nth-child(2n){width:9.5%}
+  .slot:nth-child(4){--foil:#37281d}
+  .select,.spine{width:100%;height:100%}
+  .slot:has(dialog[open]) .select{visibility:hidden;transform:none;transition:none}
+  .select{transition:transform .32s ease}
+  .select:is(:hover,:focus-visible){transform:translateY(-10px)}
+  .spine{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(22px,2.4vw,32px) 0;position:relative;background:var(--cloth);border-radius:6px 6px 4px 4px;color:var(--foil);box-shadow:inset 0 2px 2px #fff4,inset 0 -5px 5px #0003,1px 2px 4px #0006;text-shadow:0 1px 1px #0005}
+  .spine:before,.spine:after{content:'';position:absolute;inset:12px 3% auto;height:3px;border-block:1px solid;opacity:.72}
+  .spine:after{inset:auto 3% 12px}
+  small{font:12px var(--mono);letter-spacing:.06em}
+  strong{writing-mode:vertical-rl;transform:rotate(180deg);font:normal clamp(16px,2vw,23px)/1 Georgia,serif;white-space:nowrap;color:#fff7de}
+  .slot:nth-child(4) strong{color:inherit;text-shadow:none}
+  svg:not(.repos svg){width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  dialog{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:0;background:none;color:var(--ink);overflow:hidden;text-align:left}
+  dialog::backdrop{background:transparent;transition:background .4s,backdrop-filter .4s}
+  dialog.reading::backdrop{background:#15191866;backdrop-filter:blur(5px)}
+  :global(html:has(.archive dialog[open])){overflow:hidden;scrollbar-gutter:stable}
+  .volume{position:absolute;top:50%;left:50%;width:min(43vw,355px);height:min(80dvh,448px);transform-origin:left center;transform:translateY(-50%);transform-style:preserve-3d}
+  .edge{position:absolute;top:50%;left:0;translate:0 -50%;transform-origin:left center;backface-visibility:hidden}
+  .page,.lid,.front,.inside{position:absolute;inset:0;border-radius:1px 8px 8px 1px}
+  .page,.inside{background:linear-gradient(90deg,#bfb29c,#eee6d3 5%,#fffaf0 19%,#f7efde);border:5px solid var(--cover);border-left:0;box-shadow:inset -3px -3px #ded6c7,0 15px 32px #15100944}
+  .page{padding:5% 9% 8%;overflow:auto;display:flex;flex-direction:column;backface-visibility:hidden}
+  .close svg{pointer-events:none}
+  .volume.opened{transform-style:flat}
+  .volume.opened .page{z-index:2;backface-visibility:visible}
   .top,.repos{display:flex;align-items:center;justify-content:space-between;font:13px var(--mono)}
-  .top button{width:44px;height:44px;justify-content:center;font-size:17px;margin-right:-10px}
-  h3{font-size:30px;letter-spacing:-.05em;margin:10px 0}
-  .file p{color:var(--soft);line-height:1.6}
-  .repos{margin-top:18px;border-top:1px solid #0002;padding-top:6px}
-  .file :is(a,button):hover{color:var(--hover-ink)}
-  @media(max-width:500px){.binder{width:13.4%}.label{width:80%}.plank{height:10px}}
-  @media(prefers-reduced-motion:reduce){.binder:is(:hover,:focus-visible,:active){transform:none}}
+  .top button{width:44px;height:44px;justify-content:center;margin-right:-10px}
+  h3{font:normal clamp(29px,4vw,40px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:8% 0 6%}
+  .page p{color:#453e37;line-height:1.6;margin-bottom:22px}
+  .repos{margin-top:auto;border-top:1px solid #0002;padding-top:6px}
+  .page :is(a,button):hover{color:var(--hover-ink)}
+  .lid{transform-origin:left center;transform-style:preserve-3d;transform:rotateY(-180deg);pointer-events:none}
+  .front,.inside{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;backface-visibility:hidden}
+  .front{background:var(--cloth);color:var(--foil);outline:3px double;outline-offset:-19px;font:36px Georgia,serif;transform:translateZ(1px)}
+  .inside{transform:rotateY(180deg);background:linear-gradient(-90deg,#b3a68e,#ede3cf 6%,#fbf6e9 24%,#f5eddd);border-width:5px 0 5px 5px;border-radius:8px 0 0 8px;color:var(--cover);font:24px Georgia,serif}
+  .inside svg:not(.repos svg){width:26%;height:auto;stroke-width:.9}
+  @media(max-width:680px){
+    .slot,.slot:nth-child(2n){width:12.8%}
+    .volume{width:min(84vw,355px);left:50%;margin-left:max(-42vw,-177.5px)}
+
+  }
+  @media(prefers-reduced-motion:reduce){.select:is(:hover,:focus-visible){transform:none}dialog::backdrop{transition:none}}
 </style>
+<script>
+  for (const slot of document.querySelectorAll<HTMLElement>('.archive .slot')) {
+    const trigger = slot.querySelector<HTMLButtonElement>('.select')!;
+    const dialog = slot.querySelector('dialog')!;
+    const volume = dialog.querySelector<HTMLElement>('.volume')!;
+    const lid = dialog.querySelector<HTMLElement>('.lid')!;
+    const edge = dialog.querySelector<HTMLElement>('.edge')!;
+    edge.append(trigger.firstElementChild!.cloneNode(true));
+    const page = dialog.querySelector<HTMLElement>('.page')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let progress = 0;
+    let direction = 1;
+    let frame = 0;
+    let last = 0;
+    let spine: DOMRect, book: DOMRect;
+    let startLift = 0;
+    let center = 0;
+
+    function ease(start: number, end: number) {
+      const t = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function measure() {
+      spine = slot.getBoundingClientRect();
+      volume.style.transform = 'translateY(-50%)';
+      book = volume.getBoundingClientRect();
+      center = (dialog.clientWidth - book.width) / 2 - book.left;
+      edge.style.width = spine.width + 'px';
+      edge.style.height = spine.height + 'px';
+      edge.style.transform = 'rotateY(-90deg) scale(' + book.height/spine.height + ') translateX(-100%)';
+    }
+
+    function draw() {
+      const travel = ease(0, .62);
+      const turn = ease(.09, .59);
+      const open = ease(.52, 1);
+      const size = spine.height / book.height;
+      const scale = size + (1 - size) * travel;
+      const lift = startLift * (1-travel) - 24 * Math.sin(Math.PI * travel);
+      const x = (spine.right - book.left) * (1-travel) + center * travel * (1-open);
+      const y = (spine.top + spine.height/2 - book.top - book.height/2) * (1-travel) + lift;
+      volume.style.transform = `translate(${x}px,calc(-50% + ${y}px)) perspective(1800px) scale(${scale}) rotateY(${90*(1-turn)}deg)`;
+      lid.style.transform = `rotateY(${-180*open}deg)`;
+      // Keep the closed cover opaque until the page starts to turn.
+      page.style.opacity = String(ease(.18, .5));
+      volume.classList.toggle('opened', progress === 1);
+      edge.style.visibility = turn < 1 ? 'visible' : 'hidden';
+    }
+
+    function tick(now: number) {
+      const elapsed = Math.max(0, Math.min(now - last, 48));
+      last = now;
+      progress = reduced.matches ? (direction > 0 ? 1 : 0)
+        : Math.max(0, Math.min(1, progress + direction * elapsed / 1100));
+      draw();
+      if (direction < 0 && progress === 0) {
+        dialog.close();
+        trigger.focus({preventScroll:true});
+        window.removeEventListener('resize', resize);
+        return;
+      }
+      if (direction < 0 || progress < 1) frame = requestAnimationFrame(tick);
+      else dialog.querySelector<HTMLButtonElement>('.close')!.focus({preventScroll:true});
+    }
+
+    function resize() {
+      measure();
+      draw();
+    }
+
+    function play(speed: number) {
+      cancelAnimationFrame(frame);
+      direction = speed;
+      last = performance.now();
+      tick(last);
+    }
+
+    trigger.addEventListener('click', () => {
+      startLift = trigger.getBoundingClientRect().top - slot.getBoundingClientRect().top;
+      dialog.showModal();
+      page.scrollTop = 0;
+      measure();
+      dialog.classList.add('reading');
+      window.addEventListener('resize', resize);
+      play(1);
+    });
+
+    function closeBook() {
+      if (direction < 0) return;
+      startLift *= 1 - ease(0, .45);
+      dialog.classList.remove('reading');
+      play(-1.15);
+    }
+    dialog.addEventListener('cancel', event => {event.preventDefault();closeBook()});
+    dialog.querySelector<HTMLButtonElement>('.close')!.addEventListener('click', closeBook);
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) closeBook();
+    });
+  }
+</script>
