@@ -1,0 +1,107 @@
+---
+const { github } = Astro.props;
+const projects = [
+  {
+    name: 'AnalytX', color: '#3c4c56', height: 98,
+    text: 'I wanted to see what happens when a Windows app starts up. AnalytX shows the files it opens, the connections it makes and the processes it launches.',
+    repos: ['AnalytX']
+  },
+  {
+    name: 'at-sim', color: '#ba5939', height: 90,
+    text: 'What happens to my attendance if I miss a class? I built a calendar that lets me try different scenarios and see the numbers change for each subject.',
+    repos: ['at-sim']
+  },
+  {
+    name: 'Scopus', color: '#728579', height: 95,
+    text: 'A workspace for assignments, deadlines and study files on Android and Windows. I can tick off an assignment offline and sync it when I reconnect.',
+    repos: ['Scopus']
+  },
+  {
+    name: 'OCIAdmin', color: '#b39a70', height: 100,
+    text: 'A dashboard for keeping an eye on my Oracle Cloud servers. It shows resource usage and the status of my Docker containers in one place.',
+    repos: ['OCIAdmin']
+  },
+  {
+    name: 'VeriTrace', color: '#536e86', height: 94,
+    text: 'A tool for investigating claims in online media. It uses AI to highlight details worth checking and helps trace claims back to their sources.',
+    repos: ['VeriTrace']
+  },
+  {
+    name: 'Calliope', color: '#85483e', height: 91,
+    text: 'A portfolio builder for people who want to share their projects without writing a website from scratch. They can add their work and publish a page from the same editor.',
+    repos: ['Calliope']
+  },
+  {
+    name: 'Discord bots', color: '#384846', height: 98,
+    text: 'Two experiments with Discord. One bot keeps server stats up to date. The other runs a dice game with a live leaderboard.',
+    repos: ['stat_bot', 'mini_game_bot']
+  }
+];
+---
+<section class="archive" aria-labelledby="projects-heading">
+  <h2 id="projects-heading">Personal projects</h2>
+  <div class="shelf">
+    <div class="files">
+      {projects.map(({name,color,height}, i) => (
+        <button class="binder" style={{'--cover':color, height:height+'%'}}
+          popovertarget={'file-'+i} aria-label={'Open '+name}>
+          <span class="label"><span class="number">0{i+1}</span><span class="title">{name}</span></span>
+          <span class="ring" aria-hidden="true"></span>
+        </button>
+      ))}
+    </div>
+    <div class="plank" aria-hidden="true"></div>
+  </div>
+  {projects.map(({name,text,color,repos},i)=>(
+    <div class="file" popover="auto" id={'file-'+i} role="dialog" aria-labelledby={'title-'+i} style={{'--cover':color}}>
+      <div class="top">
+        <span>PROJECT / 0{i+1}</span>
+        <button aria-label="Close project" popovertarget={'file-'+i} popovertargetaction="hide">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+      <h3 id={'title-'+i}>{name}</h3>
+      <p>{text}</p>
+      <div class="repos">
+        {repos.map(repo=><a href={github+'/'+repo} target="_blank" rel="noopener noreferrer">
+          {repos.length===1?'View on GitHub':repo==='stat_bot'?'Stats bot':'Dice bot'}
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>)}
+      </div>
+    </div>
+  ))}
+</section>
+<style>
+  .archive{width:min(100%,736px);margin:0 auto;padding:10px 0 90px;text-align:center}
+  h2{margin:0 0 36px;font:clamp(16px,1.55vw,21px)/1.5 var(--mono);color:var(--soft);letter-spacing:-.04em}
+  .shelf{isolation:isolate}
+  .files{display:flex;align-items:end;justify-content:center;gap:clamp(1px,.35vw,5px);height:clamp(216px,27vw,294px);position:relative}
+  .binder{
+    width:min(12%,78px);position:relative;flex-direction:column;justify-content:space-between;
+    border-radius:5px 5px 2px 2px;padding:clamp(9px,1.2vw,17px) 0;
+    background:
+      linear-gradient(90deg,#0004,transparent 4%,#fff3 7%,transparent 15% 80%,#0002 92%,#fff2 96%,#0004),
+      repeating-linear-gradient(0deg,#ffffff08 0 1px,#00000006 1px 2px),var(--cover);
+    box-shadow:inset 0 1px 1px #fff8,inset 0 -4px 3px #0003,0 0 0 1px #0003,2px 2px 4px #0003;
+    transition:transform .32s cubic-bezier(.2,.75,.3,1),box-shadow .3s;
+  }
+  .binder:is(:hover,:focus-visible,:active){transform:translateY(-12px);box-shadow:0 12px 12px -5px #0005,inset 0 1px 1px #fff7}
+  .binder:active{transform:translateY(-6px)}
+  .label{display:flex;flex-direction:column;align-items:center;width:74%;height:76%;padding:8px 0;background:linear-gradient(90deg,#e7e1d4,#fffdf3 20%,#f2eee3);color:#262623;border-radius:2px;box-shadow:0 1px 1px #fff6,0 -1px 2px #0005}
+  .number{font:clamp(10px,1vw,13px) var(--mono);color:#59584f;border-bottom:1px solid #3335;width:78%;padding-bottom:6px}
+  .title{writing-mode:vertical-rl;transform:rotate(180deg);margin:auto;font:600 clamp(14px,1.75vw,22px)/1 'Inter Variable',sans-serif;letter-spacing:-.035em;white-space:nowrap}
+  .ring{width:37%;aspect-ratio:1;border-radius:50%;padding:5%;background:linear-gradient(150deg,#fafafa,#a8a6a0 45%,#fff 72%,#85817a);box-shadow:0 1px 2px #0009}
+  .ring:after{content:'';display:block;background:#252523;height:100%;box-shadow:inset 1px 3px 4px #000;border-radius:50%}
+  .plank{height:14px;position:relative;border-radius:2px;background:linear-gradient(#f7f4eb,#bcb8ae 20%,#aca79e 86%,#78746f);box-shadow:0 13px 18px -5px #27231e57,0 4px 5px #0002}
+  .plank:before{content:'';position:absolute;inset:-14px 0 100%;background:linear-gradient(#aaa59c,#e1ded5);clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);z-index:-1}
+  .file{width:min(90vw,445px);max-height:85dvh;margin:auto;text-align:left;color:var(--ink);background:#faf8ef;border:0;border-top:9px solid var(--cover);border-radius:6px;box-shadow:0 20px 70px #0003;padding:12px 26px 20px}
+  .file::backdrop{background:#16191d59;backdrop-filter:blur(4px)}
+  .top,.repos{display:flex;align-items:center;justify-content:space-between;font:13px var(--mono)}
+  .top button{width:44px;height:44px;justify-content:center;font-size:17px;margin-right:-10px}
+  h3{font-size:30px;letter-spacing:-.05em;margin:10px 0}
+  .file p{color:var(--soft);line-height:1.6}
+  .repos{margin-top:18px;border-top:1px solid #0002;padding-top:6px}
+  .file :is(a,button):hover{color:var(--hover-ink)}
+  @media(max-width:500px){.binder{width:13.4%}.label{width:80%}.plank{height:10px}}
+  @media(prefers-reduced-motion:reduce){.binder:is(:hover,:focus-visible,:active){transform:none}}
+</style>

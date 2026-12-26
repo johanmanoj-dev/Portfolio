@@ -3,6 +3,7 @@ import '@fontsource-variable/inter/index.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import './site.css';
 import BusinessCard from '../BusinessCard.astro';
+import ProjectShelf from '../ProjectShelf.astro';
 
 const github = 'https://github.com/johanmanoj-dev';
 ---
@@ -58,6 +59,7 @@ const github = 'https://github.com/johanmanoj-dev';
           <span class="company-logo" aria-hidden="true"></span>
         </a>
       </div>
+      <ProjectShelf github={github} />
     </main>
   </div>
   <script>

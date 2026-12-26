@@ -42,9 +42,9 @@ h1 span{color:var(--accent)}
  .copy{align-self:start}
  .computer{margin-top:clamp(32px,4vw,60px)}
 }
-.company{width:min(100%,44vw,470px);padding:8px 0 48px;animation:enter .54s .15s ease backwards}
+.company{width:min(100%,44vw,470px);margin-inline:auto;text-align:center;padding:8px 0 48px;animation:enter .54s .15s ease backwards}
 .company-note{font:clamp(16px,1.55vw,21px)/1.5 var(--mono);color:var(--soft);letter-spacing:-.04em}
-.company-link{width:100%;margin-top:14px;color:#111;transform-origin:left center;transition:transform .4s cubic-bezier(.2,.7,.3,1),color .3s}
+.company-link{width:100%;margin-top:14px;color:#111;transition:transform .4s cubic-bezier(.2,.7,.3,1),color .3s}
 .company-logo{display:block;width:100%;aspect-ratio:3.55;background:currentColor;mask:url('/xeops.svg') center / 127% auto no-repeat;mask-mode:luminance}
 .company-link:is(:hover,:focus-visible){transform:translateY(-4px) scale(1.025);color:var(--hover-ink)}
 .company-link:active{transform:scale(.98)}
