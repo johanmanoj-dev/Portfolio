@@ -55,7 +55,7 @@ const github = 'https://github.com/johanmanoj-dev';
       </div>
       <div class="company">
         <span class="company-note">Check out my company</span>
-        <a class="company-link" href="https://xeops.in" target="_blank" rel="noopener noreferrer" aria-label="Visit XEOPS, my company (opens in a new tab)">
+        <a class="company-link" href="https://xeops.in" rel="noreferrer" aria-label="Visit XEOPS, my company">
           <span class="company-logo" aria-hidden="true"></span>
         </a>
       </div>
@@ -64,6 +64,7 @@ const github = 'https://github.com/johanmanoj-dev';
   </div>
   <script>
     import '../background';
+    import '../portal';
     const clock = document.querySelector('time')!;
     const format = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Kolkata', hour:'numeric',minute:'2-digit',hour12:true});
     function tick(){clock.textContent=format.format(new Date())+' IST'}
