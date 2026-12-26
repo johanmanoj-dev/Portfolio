@@ -2,6 +2,7 @@
 const link = document.querySelector<HTMLAnchorElement>('.company-link')!;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const tau = 2 * Math.PI;
+const flightMs = 3050;
 const { sin, cos, pow, min, max } = Math;
 
 function smooth(a: number, b: number, t: number) {
@@ -67,11 +68,11 @@ function drawFlight(ctx: CanvasRenderingContext2D, w: number, h: number, origin:
   }
 
   return (t: number) => {
-    const center = smooth(.02,.42,t);
-    const birth = smooth(0,.24,t);
-    const rush = smooth(.25,.74,t);
-    const travel = 5.2 * smooth(.29,1.06,t);
-    const exit = smooth(.77,.98,t);
+    const center = smooth(.02,.36,t);
+    const birth = smooth(0,.2,t);
+    const rush = smooth(.22,.73,t);
+    const travel = 5.2 * smooth(.23,1.04,t);
+    const exit = smooth(.84,.99,t);
     const radius = unit * (.016 + .984*birth) * pow(2,travel);
     const x = (origin.left+origin.width/2)*(1-center) + w/2*center;
     const y = (origin.top+origin.height/2)*(1-center) + h/2*center;
@@ -79,12 +80,12 @@ function drawFlight(ctx: CanvasRenderingContext2D, w: number, h: number, origin:
     ctx.save();
     ctx.translate(x,y);
     ctx.fillStyle = '#08090b';
-    ctx.globalAlpha = smooth(.01,.34,t);
+    ctx.globalAlpha = smooth(.01,.28,t);
     ctx.fillRect(-x,-y,w,h);
 
     ctx.save();
     ctx.rotate(-.12*(1-rush));
-    ctx.scale(1,.05+.77*smooth(.035,.27,t)+.18*rush);
+    ctx.scale(1,.05+.77*smooth(.03,.23,t)+.18*rush);
     if (radius < far*1.5) {
       ctx.globalAlpha = 1;
       const disk = ctx.createRadialGradient(0,0,0,0,0,radius*1.48);
@@ -102,7 +103,7 @@ function drawFlight(ctx: CanvasRenderingContext2D, w: number, h: number, origin:
     for (let i=0; i<11; i++) {
       const r = radius * pow(.5,i);
       if (r < 5 || r > far) continue;
-      const fade = min(1,r/(unit*.5)) * (1-smooth(.77,.92,t));
+      const fade = min(1,r/(unit*.5)) * (1-smooth(.83,.96,t));
       ctx.save();
       if (i) {
         const offset = min(unit*.072,r*.2)*rush;
@@ -143,8 +144,8 @@ function drawFlight(ctx: CanvasRenderingContext2D, w: number, h: number, origin:
       if (ray.weight>.91) star(px,py,3+depth*8,intensity*(.54+.46*sin(a*10+t*29)));
     }
 
-    const pulse = sin(Math.PI*smooth(0,.23,t));
-    const light = smooth(.59,.88,t);
+    const pulse = sin(Math.PI*smooth(0,.2,t));
+    const light = smooth(.65,.92,t);
     ctx.globalAlpha = 1;
     halo(0,0,unit*(.23+light*.93)+exit*far, .26+light*.74);
     ctx.save();
@@ -187,7 +188,7 @@ link.addEventListener('click', event => {
     {transform:'scale(1)', opacity:1},
     {transform:'scale(.95,.8)', opacity:1, offset:.25},
     {transform:'scale(.12,.01)', opacity:0}
-  ], {duration:310, fill:'forwards', easing:'ease-in-out'});
+  ], {duration:flightMs*.135, fill:'forwards', easing:'ease-in-out'});
   const waiting = logo.cloneNode(false) as HTMLElement;
   waiting.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(38vw,180px);z-index:1001;pointer-events:none';
   const start = performance.now();
@@ -223,7 +224,7 @@ link.addEventListener('click', event => {
     timer = window.setTimeout(clear,3500);
   }
   function animate(now: number) {
-    const t = min(1,max(0,(now-start)/1850));
+    const t = min(1,max(0,(now-start)/flightMs));
     if (t >= 1 || reduced.matches) return forward();
     draw(t);
     frame = requestAnimationFrame(animate);
@@ -231,6 +232,6 @@ link.addEventListener('click', event => {
   window.addEventListener('pagehide',clear);
   window.addEventListener('keydown',key);
   window.addEventListener('wheel',block,{passive:false});
-  timer = window.setTimeout(forward,2400);
+  timer = window.setTimeout(forward,flightMs + 650);
   frame = requestAnimationFrame(animate);
 });

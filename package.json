@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "deploy:site": "npm run build && wrangler pages deploy dist --project-name johan-p-manoj-portfolio --branch main",
+    "deploy:api": "wrangler deploy",
     "preview": "astro preview",
     "astro": "astro"
   },

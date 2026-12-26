@@ -13,7 +13,6 @@ const { github } = Astro.props;
     <div class="flight">
       <CardFace github={github} />
     </div>
-    <div class="hint" role="status"></div>
   </div>
 </dialog>
 <style>
@@ -46,16 +45,14 @@ dialog.departing::backdrop{opacity:0}
 .stage{position:relative}
 .dismiss{width:44px;height:44px;justify-content:center;position:absolute;bottom:calc(100% + 8px);right:0;border-radius:50%;background:#161615;color:#fff;font-size:21px;border:1px solid #ffffff50}
 .dismiss:hover{transform:rotate(90deg)}
-.departing .dismiss,.departing .hint{visibility:hidden}
+.departing .dismiss{visibility:hidden}
 .dismiss:focus-visible{outline-offset:1px}
-.hint{position:absolute;top:calc(100% + 15px);width:100%;text-align:center;font:14px var(--mono)}
 @media(max-height:360px){.dismiss{bottom:auto;top:0;left:calc(100% + 4px)}}
 </style>
 <script>
   const card = document.querySelector<HTMLDialogElement>('#johan-card')!;
   const dock = document.querySelector<HTMLButtonElement>('.dock')!;
   const sheet = card.querySelector<HTMLElement>('.flight')!;
-  const hint = card.querySelector<HTMLElement>('.hint')!;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   // Render at full size so browser minimum font sizes don't distort the miniature.
   const miniature = dock.querySelector<HTMLElement>('.mini')!;
@@ -102,7 +99,6 @@ dialog.departing::backdrop{opacity:0}
   function openCard(intro = false) {
     resetMini();
     card.classList.remove('departing');
-    hint.textContent = '';
     card.showModal();
     dock.setAttribute('aria-expanded','true');
     if (reduce.matches) return;
@@ -136,9 +132,6 @@ dialog.departing::backdrop{opacity:0}
   card.onclick = (event) => {if(event.target === card) closeCard()};
   card.querySelector<HTMLButtonElement>('.dismiss')!.onclick = closeCard;
   card.onpointerdown = card.onkeydown = () => clearTimeout(timer);
-  card.querySelectorAll<HTMLButtonElement>('[data-pending]').forEach(button=>{
-    button.onclick=()=>{hint.textContent = button.dataset.pending+' link coming soon'};
-  });
   // Keep the card docked on reloads, return visits and direct section links.
   const introKey = 'portfolio:card-intro-seen';
   let firstVisit = false;

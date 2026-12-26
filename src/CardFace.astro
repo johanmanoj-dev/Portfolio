@@ -2,9 +2,9 @@
 const { github, preview = false } = Astro.props;
 const socials = [
   { label: 'GitHub', url: github as string },
-  { label: 'LinkedIn', url: '' },
-  { label: 'Instagram', url: '' },
-  { label: 'Email', url: '' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/johan-p-manoj/' },
+  { label: 'Instagram', url: 'https://www.instagram.com/joo.h.an/' },
+  { label: 'Email', url: 'mailto:johanpmanoj@xeops.in' },
 ];
 ---
 <span class="metal">
@@ -18,9 +18,10 @@ const socials = [
   </span>
   <span class="socials">
     {socials.map(({label,url})=>preview ?
-      <span class="network">{label}{url ? <svg><use href="#arrow"/></svg> : <span>···</span>}</span> : url ?
-      <a class="network" href={url} target="_blank" rel="noopener">{label}<svg><use href="#arrow"/></svg></a> :
-      <button class="network" data-pending={label} title={label+' link coming soon'}>{label}<span>···</span></button>
+      <span class="network">{label}<svg><use href="#arrow"/></svg></span> :
+      <a class="network" href={url} target={url.startsWith('mailto:') ? undefined : '_blank'} rel="noopener">
+        {label}<svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
     )}
   </span>
 </span>
@@ -65,7 +66,7 @@ const socials = [
 .school{font-size:2.55cqw;line-height:1.8;letter-spacing:0}
 .socials{border-top:1px solid #0004;position:absolute;left:6.5%;right:6.5%;bottom:0;height:20%;display:flex;align-items:center;justify-content:space-between}
 .socials .network{display:flex;align-items:center;font:450 2.5cqw 'Inter Variable',sans-serif;gap:.45em;color:inherit;min-height:44px;letter-spacing:-.01em}
-.socials :is(button,a):hover{text-decoration:underline;text-underline-offset:.2em}
+.socials a:hover{text-decoration:underline;text-underline-offset:.2em}
 .socials :focus-visible{outline-offset:-2px}
 @media(max-width:540px){.metal{aspect-ratio:1.43}.role{font-size:3.45cqw}.school{font-size:3.05cqw}.socials .network{font-size:3.45cqw;min-width:44px;justify-content:center}.socials .network span{display:none}.socials{height:22%}.place{font-size:2.7cqw}.issuer{width:34%;left:2.5%}}
 </style>

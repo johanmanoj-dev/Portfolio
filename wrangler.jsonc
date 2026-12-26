@@ -1,0 +1,11 @@
+{
+  "name": "johan-p-manoj-portfolio",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-03-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "PRESENCE", "class_name": "Presence" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Presence"] }]
+}

@@ -1,0 +1,197 @@
+---
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Johan P Manoj — Résumé</title>
+  <link rel="icon" href="/favicon.svg"/>
+</head>
+<body>
+  <nav aria-label="Résumé controls">
+    <a href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Portfolio</a>
+    <button id="print">Print / Save PDF
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>
+    </button>
+  </nav>
+  <main>
+    <header>
+      <div class="identity">
+        <h1>Johan P Manoj<span>.</span></h1>
+        <p>Software developer &amp; founder of <a href="https://xeops.in">XEOPS</a></p>
+      </div>
+      <img src="/johan.jpg" width="150" height="197" alt="Johan P Manoj"/>
+      <p class="profile">I’m a computer science and engineering student interested in cybersecurity and operating systems. I build software for everyday tasks, from managing Discord servers to running warehouse operations.</p>
+    </header>
+    <address>
+      <a href="mailto:johan.manojp@gmail.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        johan.manojp@gmail.com
+      </a>
+      <a href="tel:+919447141984">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h3l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v3a2 2 0 0 1-2 2C10 20 4 14 3 5Z"/></svg>
+        +91 94471 41984
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>
+        Kerala, India
+      </span>
+    </address>
+    <div class="columns">
+      <div>
+        <section>
+          <h2>Experience</h2>
+          <article>
+            <h3>Founder &amp; CEO <span>· XEOPS</span></h3>
+            <p>Built <strong>Zeon</strong> with my team. A client has used this ERP application to manage warehouse operations for over six months.</p>
+          </article>
+          <article>
+            <h3>General Services Intern <span>· Akshya Centre</span></h3>
+            <ul>
+              <li>Assisted with online applications, document processing and data entry for e-governance services.</li>
+              <li>Guided customers through online services and provided basic technical support.</li>
+            </ul>
+          </article>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <article>
+            <div class="dates">2025 – 2029</div>
+            <h3>B.Tech in Computer Science and Engineering</h3>
+            <p>St. Joseph’s College of Engineering and Technology, Palai</p>
+            <p>Coursework in programming fundamentals and software development.</p>
+            <dl class="grades" aria-label="Semester grade point averages">
+              {['8.4', '8.5', '8.74'].map((score,i) => (
+                <div><dt>Semester {i+1}</dt><dd>{score} <small>SGPA</small></dd></div>
+              ))}
+            </dl>
+          </article>
+          <article>
+            <div class="dates">2023 – 2025</div>
+            <h3>Higher Secondary · Computer Science</h3>
+            <p>St. Sebastian’s HSS, Vazhithala</p>
+            <p class="result"><b>1,174 / 1,200</b> · A+ in every subject</p>
+            <p>Studied computer science and basic programming.</p>
+          </article>
+        </section>
+      </div>
+      <div class="side">
+        <section>
+          <h2>Skills</h2>
+          <dl>
+            <dt>Programming</dt><dd>C, Python, Java</dd>
+            <dt>App &amp; web development</dt><dd>Flutter, Node.js, Next.js</dd>
+            <dt>Systems &amp; tools</dt><dd>Linux, Git for version control, cybersecurity fundamentals</dd>
+            <dt>Development practices</dt><dd>Agentic development, Discord bot development and deployment</dd>
+            <dt>Business</dt><dd>Entrepreneurship and problem solving</dd>
+          </dl>
+        </section>
+        <section>
+          <h2>Activities</h2>
+          <ul>
+            <li>Administer Discord servers.</li>
+            <li>Explore Arch Linux and Ubuntu.</li>
+            <li>Study cybersecurity independently.</li>
+            <li>Share experimental projects on <a href="https://github.com/johanmanoj-dev">GitHub</a>.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Languages</h2>
+          <p>English, Malayalam, Hindi</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.querySelector('#print')!.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
+<style>
+  *{box-sizing:border-box}
+  body{
+    --ink:#17191d;--accent:#e95419;--rule:#d9dcdf;--mono:'IBM Plex Mono',monospace;
+    margin:0;padding:0 20px 64px;background:linear-gradient(125deg,#c5cbd0,#f5f6f7) fixed;
+    color:#45494f;font:15px/1.55 'Inter Variable',sans-serif;letter-spacing:-.014em;
+  }
+  nav,main{max-width:1000px;margin:auto}
+  nav,nav a,button,address,address>*{display:flex;align-items:center;gap:9px}
+  nav{justify-content:space-between;padding:20px 0;font-size:14px;font-weight:550}
+  button,nav a{color:var(--ink);cursor:pointer;font:inherit;min-height:44px}
+  button{background:var(--ink);border:0;border-radius:28px;padding:0 18px;color:white}
+  button:hover{background:#393d44}
+  svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linejoin:round;stroke-linecap:round}
+  main{background:#fff;padding:clamp(32px,5.2vw,60px);box-shadow:0 14px 50px #24283212,0 1px 4px #24283215}
+  header{display:grid;grid-template-columns:1fr auto;column-gap:6%;align-items:center}
+  h1,h2,h3,p,dl,dd,ul{margin:0}
+  h1{font-size:clamp(40px,6.2vw,72px);line-height:1.06;letter-spacing:-.07em;color:var(--ink);font-weight:670}
+  h1 span{color:var(--accent)}
+  .identity p{margin-top:8px;font-size:1.28em;letter-spacing:-.035em;color:var(--ink);font-weight:520}
+  .profile{margin-top:16px;max-width:68ch}
+  img{grid-area:1/2/3/3;width:clamp(112px,13vw,145px);height:auto;border:1px solid var(--rule);border-radius:14px}
+  address{margin:28px 0 36px;justify-content:space-between;border-block:1px solid var(--rule);padding:15px 0;font-style:normal;font-size:.95em;color:var(--ink)}
+  address svg{color:#ae380d}
+  a{color:inherit;text-decoration:none}
+  main p a,li a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a5abb1}
+  a:hover{color:#ab360a}
+  .columns{display:grid;grid-template-columns:1.85fr 1fr;gap:6%;align-items:start}
+  .side{padding-left:12%;border-left:1px solid var(--rule);font-size:.97em}
+  section+section{margin-top:32px}
+  h2{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:650;letter-spacing:-.04em;color:var(--ink);margin-bottom:15px;line-height:1.2}
+  h2::before{content:'';height:.8em;border-left:4px solid var(--accent);transform:skew(-12deg)}
+  h3{font-size:1.1em;line-height:1.4;letter-spacing:-.027em;margin-bottom:5px}
+  h3,dt,b,strong{color:var(--ink);font-weight:620}
+  h3 span{font-weight:480;color:#52565d}
+  article+article{margin-top:21px}
+  .dates{font:13px var(--mono);margin-bottom:5px;color:#9e380f}
+  article p+p{margin-top:4px}
+  .grades{margin:15px 0 0;display:flex;background:#f3f5f6;padding:14px 0;border-radius:8px}
+  .grades div{flex:1;text-align:center}
+  .grades div+div{border-left:1px solid #cfd3d6}
+  .grades dt,small{font:12px var(--mono);color:#50555c;letter-spacing:0}
+  .grades dd{font-size:1.45em;letter-spacing:-.05em;font-weight:610;font-variant-numeric:tabular-nums;color:var(--ink)}
+  small{font-size:10px}
+  ul{padding-left:1.15em}
+  li+li{margin-top:5px}
+  li::marker{color:#92989f}
+  dd+dt{margin-top:12px}
+  @media screen and (max-width:760px){
+    body{padding:0 0 24px}
+    nav{padding:10px 5%;font-size:13px}
+    main{padding:34px 6%}
+    header{column-gap:4%}
+    h1{font-size:clamp(27px,7.6vw,46px)}
+    img{grid-area:1/2;width:clamp(64px,19vw,102px);border-radius:9px}
+    .identity p{font-size:clamp(14px,3.6vw,18px);line-height:1.35;text-wrap:balance}
+    .profile{grid-column:1/-1;margin-top:21px}
+    address{margin:20px 0 26px;flex-wrap:wrap;justify-content:start;gap:12px 22px;font-size:14px}
+    .columns{display:block}
+    .side{margin-top:32px;padding:0;border:0;font-size:1em}
+    .grades dt{font-size:11px}
+  }
+  @media screen and (max-width:370px){
+    address{align-items:start;flex-direction:column}
+    small{display:block}
+  }
+  @page{size:A4;margin:12mm 14mm}
+  @media print{
+    nav{display:none}
+    body,main{background:white;padding:0;box-shadow:none}
+    body{font-size:9.6pt;line-height:1.4}
+    h1{font-size:32pt}
+    img{width:26mm}
+    .profile{margin-top:7pt}
+    address{margin:12pt 0 16pt;padding:8pt 0;font-size:9pt}
+    .dates,.grades dt{font-size:8pt}
+    h2{font-size:13pt;margin-bottom:9pt}
+    article,section{break-inside:avoid}
+    section+section{margin-top:15pt}
+    article+article{margin-top:11pt}
+    dd+dt{margin-top:6pt}
+    .grades{padding:6pt 0;margin-top:7pt;border:1px solid var(--rule)}
+    .columns{gap:5%}
+  }
+</style>
